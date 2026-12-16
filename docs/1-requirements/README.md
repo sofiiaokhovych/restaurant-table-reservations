@@ -30,11 +30,13 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 3. Guest chooses a table and submits the reservation request.
 4. System checks that the table is still free for the whole 2-hour slot and that the guest has no other active reservation at the same time.
 5. System stores the reservation with the status *Requested*.
-6. System sends the guest an SMS saying that the request was received.
+6. System sends the guest an SMS through the SMS Service, saying that the request was received.
 7. System shows the guest the reservation and its status.
 
 **Extensions**
 
+- **1a.** The date and time are in the past, or the restaurant is closed at that time:
+  System says so. The use case continues at step 1.
 - **2a.** No table is free at that time for that number of guests:
   System says so. The use case continues at step 1.
 - **4a.** The guest already has an active reservation at the same time:
