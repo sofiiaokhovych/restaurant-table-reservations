@@ -33,5 +33,6 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 | BR-2 | The number of guests must not exceed the number of seats of the table. |
 | BR-3 | A guest has at most one *active* reservation at the same time. |
 | BR-4 | A *Confirmed* reservation that is not seated within 15 minutes after its start time becomes *No-show*, and the table is free again. |
+| BR-5 | The restaurant accepts reservations only for times within its opening hours. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
