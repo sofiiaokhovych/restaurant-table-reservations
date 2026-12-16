@@ -1,15 +1,14 @@
-# Name of Your System
+# Restaurant table reservations
 
-_TODO: 3–5 sentences. What is the system? Who uses it? Which problem does it solve — how is this done today, and
-what goes wrong?_
+Restaurant table reservations is a small web system for one restaurant. Guests reserve a table for a chosen date, time and number of people; the host confirms or declines each request and seats the guests when they arrive. Today reservations are taken by phone and written in a paper notebook: two parties sometimes get the same table, and a table stays empty when a guest cancels or does not come, because nobody finds out in time.
 
 | | |
 |---|---|
-| **Author** | _TODO: Surname Name, group_ |
-| **Roles** | _TODO: at least two human roles_ |
-| **Main use case** | _TODO: the use case that you specify in Lab 1 and build in Lab 5_ |
-| **Entity with a life cycle** | _TODO: its name and its states, e.g. Booking: Requested → Confirmed, Cancelled or Completed_ |
-| **External system** | _TODO: its name (in the code of Lab 5 it may be simulated)_ |
+| **Author** | Okhovych Sofiia, group IPZ-32 |
+| **Roles** | Guest, Host |
+| **Main use case** | UC2 Reserve Table |
+| **Entity with a life cycle** | Reservation: Requested → Confirmed, Declined or Cancelled; later Seated, Completed or No-show |
+| **External system** | SMS Service |
 
 ## Labs
 
@@ -30,7 +29,9 @@ you find another one (a guard or a time event of your state machine in Lab 3 is 
 
 | # | Rule |
 |---|---|
-| BR-1 | _TODO: e.g. A student has at most one active application — one that is Submitted or Accepted._ |
-| BR-2 | _TODO_ |
+| BR-1 | A reservation occupies one table for a fixed slot of 2 hours. A table cannot have two *active* reservations that overlap in time.|
+| BR-2 | The number of guests must not exceed the number of seats of the table. |
+| BR-3 | A guest has at most one *active* reservation at the same time. |
+| BR-4 | A *Confirmed* reservation that is not seated within 15 minutes after its start time becomes *No-show*, and the table is free again. |
 
 <!-- Everything marked TODO is yours to replace. When a lab is finished, no TODO is left on its page. -->
