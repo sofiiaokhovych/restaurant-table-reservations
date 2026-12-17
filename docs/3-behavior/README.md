@@ -78,7 +78,7 @@ A no-show frees the table without any effect: only *Requested*, *Confirmed* and 
 Every state meets every event. A cell says what happens: **→ State** (a transition), **reject** (the user gets an error, nothing changes), **ignore** (the same event arrives a second time — a double tap or a retry: nothing changes, no error) or **n/a** (the event cannot occur in this state). 
 No cell stays empty.
 
-| State \ Event | confirm | decline | cancel | seat | at(start) | at(start + 15 min) | at(start + 2 h) |
+| State \ Event | confirm | decline | cancel | seat | at(startsAt) | at(startsAt + 15 min) | at(startsAt + 2 h) |
 |---|---|---|---|---|---|---|---|
 | **Requested** | → Confirmed | → Declined | → Cancelled | reject | → Declined **(F1)** | n/a | n/a |
 | **Confirmed** | ignore | reject | → Cancelled, if before the start time; else reject | → Seated | n/a | → NoShow | n/a |
@@ -88,13 +88,13 @@ No cell stays empty.
 | **NoShow** | reject | reject | reject | reject **(F3)** | n/a | n/a | n/a |
 | **Completed** | reject | reject | reject | reject | n/a | n/a | n/a |
 
-*n/a:* each timer runs in one state only: `at(start)` while the reservation is *Requested*, `at(start + 15 min)` while it is *Confirmed*, `at(start + 2 h)` while it is *Seated*.
+*n/a:* each timer runs in one state only: `at(startsAt)` while the reservation is *Requested*, `at(startsAt + 15 min)` while it is *Confirmed*, `at(startsAt + 2 h)` while it is *Seated*.
 
 ## Findings
 
 | # | Cell | What the table showed | Decision |
 |---|---|---|---|
-| **F1** | Requested × at(start) | The first diagram had no arrow here. A request that the host never decides would stay *Requested* forever, even after the evening it was for, and the guest would never learn that nothing was arranged. | New transition **Requested → Declined : at(startsAt) / SMS to guest**. A request that is not decided before its start time is declined automatically. |
+| **F1** | Requested × at(startsAt) | The first diagram had no arrow here. A request that the host never decides would stay *Requested* forever, even after the evening it was for, and the guest would never learn that nothing was arranged. | New transition **Requested → Declined : at(startsAt) / SMS to guest**. A request that is not decided before its start time is declined automatically. |
 | **F2** | Declined × confirm | The host may look at a list that is a few minutes old and confirm a request that the timeout has just declined. | **Reject**, with the message "'confirm' is not allowed when the reservation is Declined". The code must check the current state at the moment of the change, not the state the host saw. |
 | **F3** | NoShow × seat | A guest comes 20 minutes late. The reservation is already *NoShow*, and the table may belong to somebody else by now. | **Reject.** The host makes a new reservation for the guest. A late guest is never seated from a *NoShow* reservation. |
 
