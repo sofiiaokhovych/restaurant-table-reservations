@@ -52,6 +52,7 @@ How to read it:
 - A **Host** decides on any number of reservations; a reservation is decided by at most one host — by none while it
   is still *Requested*.
 - `/endsAt` is **derived**: `startsAt` plus the 2-hour slot (BR-1). It is computed, not stored.
+- `startsAt` holds the chosen date and time together.
 - `ReservationStatus` lists the seven states of a reservation.
 - There is **no composition** in this model. A reservation is not a *part* of a table or of a guest: it
   connects them, and it must stay in the history after the guest has left.
