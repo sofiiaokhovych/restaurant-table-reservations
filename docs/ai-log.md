@@ -22,7 +22,16 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I accepted** | Gemini found no problems in the classes, the associations, the compositions and the ERD. I accepted one point of its finding about the nouns of the use case: `date` and `time` are not separate attributes, so I added one sentence to "How to read it" saying that `startsAt` holds both.|
 | **What I rejected, and why** | (1) Adding a class `SmsMessage` or `Notification`, because `sms_outbox` is in the ERD only: the lab page says that a technical table belongs to the ERD and not to the domain model, and an external system is not a class of the domain; my page already says this in one sentence. The use cases never ask for a notification as a thing the customer talks about. (2) Treating `slot` as a missing class or attribute: it is already expressed by `startsAt` and the derived `/endsAt`, and the page explains it. |
 
-## Lab 3 — TODO: date
+## Lab 3 — TODO: 17.12.2026
+
+| | |
+|---|---|
+| **Tool** | Gemini |
+| **What I asked** | After committing my initial version of Lab 2 for the restaurant table reservation system, I provided Gemini my use case specification, my class diagram and the page `docs/3-behavior/README.md` with the review prompt from Step 9 of the lab page. |
+| **What I accepted** | (1) The parameter `note` of `reserve(...)` was in the diagram and in the class diagram but not in the use case: I added "adds an optional note" to step 3 of UC2 in Lab 1. (2) The event names in the state-event table (`at(start)`) differed from the diagram (`at(startsAt)`): I renamed the three column headers, the note under the table and the cell of F1. |
+| **What I rejected, and why** | (1) Drawing steps 1–2 and extension 2a in the sequence diagram: a note says where the diagram starts and the table "How it follows the use case" says that they belong to UC1; the lecturer's example does the same. (2) Adding the SMS effects to the cells of the table: the cells say where the state goes, and the effects are on the arrows of the diagram. (3) Three "dangerous combinations" as new findings: `Declined × confirm` and `NoShow × seat` are my F2 and F3, and `Confirmed × cancel` against `Confirmed × seat` is already covered by the cells `Seated × cancel` and `Cancelled × seat` (both reject) and by the rule of F2 that the code checks the current state at the moment of the change. |
+
+## Lab 4 — TODO: date
 
 | | |
 |---|---|
@@ -30,4 +39,5 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
 | **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
 | **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
+
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
