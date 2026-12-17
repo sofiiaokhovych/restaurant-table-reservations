@@ -27,7 +27,7 @@ Source: [use-case-diagram.puml](use-case-diagram.puml)
 
 1. Guest enters the date, the time and the number of guests.
 2. System shows the tables that are free at that time and have enough seats.
-3. Guest chooses a table and submits the reservation request.
+3. Guest chooses a table, adds an optional note and submits the reservation request.
 4. System checks that the table is still free for the whole 2-hour slot and that the guest has no other active reservation at the same time.
 5. System stores the reservation with the status *Requested*.
 6. System sends the guest an SMS through the SMS Service, saying that the request was received.
