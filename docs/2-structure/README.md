@@ -62,29 +62,67 @@ A rule that the diagram cannot show: **a table cannot have two active reservatio
 
 ```mermaid
 erDiagram
-    first_classes ||--o{ second_classes : verb
-    first_classes {
+    guests ||--o{ reservations : makes
+    tables ||--o{ reservations : "is for"
+    sections ||--o{ tables : contains
+    hosts |o--o{ reservations : decides
+    guests {
         integer id PK
-        text attribute_one
-        text attribute_two
+        text name
+        text phone UK
     }
-    second_classes {
+    hosts {
         integer id PK
-        integer first_class_id FK
-        text attribute_one
+        text name
+    }
+    sections {
+        integer id PK
+        text name UK
+    }
+    tables {
+        integer id PK
+        integer section_id FK
+        text label UK
+        integer seats
+    }
+    reservations {
+        integer id PK
+        integer guest_id FK
+        integer table_id FK
+        integer host_id FK
+        text starts_at
+        integer party_size
+        text note
+        text created_at
         text status
     }
+    sms_outbox {
+        integer id PK
+        text recipient
+        text body
+        text created_at
+        text sent_at
+    }
 ```
+`sms_outbox` holds the SMS messages waiting to be sent (the SMS Service is simulated, and an SMS must be kept when it cannot be sent now (6a of UC2). It is a technical table, so it is in the ERD and not in the class diagram.
 
 ## From the class diagram to the ERD
 
 | In the class diagram | In the ERD | Rule used |
 |---|---|---|
-| class `FirstClass` | table `first_classes` | a class becomes a table; its name is plural and lower-case |
-| `FirstClass "1" -- "0..*" SecondClass` | `second_classes.first_class_id` FK | one-to-many: the foreign key is on the "many" side |
-| _TODO_ | | |
-| _TODO_ | | |
+| class `Guest` | table `guests` | a class becomes a table; its name is plural and lower-case |
+| — (a domain class shows no identifier) | `id PK` in every table | a table needs a key, so that other tables can point to a row |
+| `Reservation.startsAt`, `Reservation.partySize` | `reservations.starts_at`, `reservations.party_size` | an attribute becomes a column; names are camelCase in the classes and snake_case in the database |
+| `Guest.phone` | `guests.phone` `UK` | a value that must not repeat becomes a unique key |
+| `Guest "1" -- "0..*" Reservation` | `reservations.guest_id` FK | one-to-many: the foreign key is on the "many" side |
+| `Reservation "0..*" -- "1" Table` | `reservations.table_id` FK | one-to-many |
+| `Section "1" -- "0..*" Table` | `tables.section_id` FK | one-to-many |
+| `Host "0..1" -- "0..*" Reservation` | `reservations.host_id` FK, may be empty | one-to-many; the "0..1" end means the column is nullable |
+| `status : ReservationStatus` | `reservations.status` | an enumeration becomes a column with a fixed list of values |
+| `/endsAt` | — | derived: computed from `starts_at`, not stored |
 
 **A rule the ERD cannot express — and where it will be enforced:**
 
-- _TODO_
+- *The number of guests does not exceed the seats of the table* (BR-2): checked by the code when a reservation is made (step 4 of UC2). The schema only adds `CHECK` constraints: `seats >= 1` and `party_size >= 1`.
+- *A table has no two overlapping active reservations* (BR-1): a key cannot compare time intervals, so the code checks it in step 4 of UC2 and does the check and the insert in one transaction. The failing case is extension 4b.
+- *A guest has at most one active reservation at the same time* (BR-3): checked by the code in step 4 of UC2 (the failing case is extension 4a).
