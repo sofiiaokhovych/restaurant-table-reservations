@@ -1,30 +1,30 @@
-workspace "Name of Your System" "One sentence: what the system is for." {
+workspace "Restaurant table reservations" "Table reservations of one restaurant: reserve, decide, seat." {
 
     model {
-        roleOne = person "Role One" "What this person wants from the system"
-        roleTwo = person "Role Two" "What this person wants from the system"
+        guest = person "Guest" "Looks for a free table and reserves it"
+        host = person "Host" "Decides on reservation requests and seats the guests who arrive"
 
-        yourSystem = softwareSystem "Name of Your System" "What the system does, in one sentence" {
-            webApp = container "Web App" "What the users see and do here" "HTML, JavaScript" "Browser"
-            api = container "API" "The business rules of the system" "Python"
-            database = container "Database" "What the system remembers" "SQLite" "Database"
+        restaurantTableReservations = softwareSystem "Restaurant table reservations" "Tables, reservations and their decisions in one restaurant" {
+            webApp = container "Web App" "Pages for guests and for the host" "HTML, JavaScript" "Browser"
+            api = container "API" "Business rules and the REST API" "Python"
+            database = container "Database" "Guests, tables, reservations, text messages to send" "SQLite" "Database"
         }
 
-        externalSystem = softwareSystem "External System" "What it does for your system" "External"
+        smsService = softwareSystem "SMS Service" "Delivers the text messages to the guests" "External"
 
-        roleOne -> webApp "Does something with"
-        roleTwo -> webApp "Does something else with"
+        guest -> webApp "Checks free tables, reserves and cancels with"
+        host -> webApp "Decides on requests and seats guests with"
         webApp -> api "Calls" "JSON/HTTP"
         api -> database "Reads and writes" "SQL"
-        api -> externalSystem "Sends something through" "HTTPS"
+        api -> smsService "Sends text messages through" "HTTPS"
     }
 
     views {
-        systemContext yourSystem "context" {
+        systemContext restaurantTableReservations "context" {
             include *
             autolayout tb
         }
-        container yourSystem "containers" {
+        container restaurantTableReservations "containers" {
             include *
             autolayout tb
         }
