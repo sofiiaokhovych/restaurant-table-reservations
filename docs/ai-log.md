@@ -40,13 +40,13 @@ Never give an AI tool passwords, keys or other people's personal data.
 | **What I accepted** | Gemini found no problems with the containers, with the names of the persons and of the external system, or with the participants and messages of the sequence diagram. I accepted one point about the decision record: an obvious alternative was missing, a lock inside the Python process (a mutex). I added one sentence to "Alternatives that were rejected": it works only while exactly one API process runs. |
 | **What I rejected, and why** | (1) Adding a framework to `Python` in the API: I have not chosen one yet, and the lecturer's example also says only `Python`. (2) Rewriting the labels of the relationships (`Calls`, `... with`, `... through`): they read as sentences and each has its technology, as in the example. (3) Marking `api -> smsService` as async: the sequence diagram (open arrowhead and a note) and the table of containers already say that the messages are stored and sent later, and a changed label would mean exporting both pictures again. (4) Optimistic locking with a `version` column: before the insert there is no row whose version could be checked.  |
 
-## Lab 5 — TODO: date
+## Lab 5 — 18.12.2026
 
 | | |
 |---|---|
-| **Tool** | _TODO: e.g. Claude, ChatGPT, Gemini, Copilot_ |
-| **What I asked** | _TODO: which files you gave it, and the prompt or a summary of it. Your own version was committed first._ |
-| **What I accepted** | _TODO: which findings, and how you checked them — e.g. against the checklist of the lab, or by rendering the diagram again_ |
-| **What I rejected, and why** | _TODO: at least one thing — an answer of an AI is a suggestion, not a fact_ |
+| **Tool** | Gemini |
+| **What I asked** | Asked Gemini for help writing and structuring the Python + SQLite code for UC2 Reserve Table (`src/db.py`, `src/reservations.py`, `src/api.py`), along with the tests (UC2 and TC1–TC6). After running the tests and `curl` commands and committing my changes, then I gave Gemini all my pages, `workspace.dsl`, `src/`, and `tests/` with the Step 9 review prompt to check consistency across the code and models. |
+| **What I accepted** | (1) The tests called guest 1 `ANA` and the demo data called her `Maria Hrytsenko`: I renamed the constant to `MARIA` and ran the 22 tests again. (2) Row 7 of my comparison table said "five more operations" but listed six, and the summary said "one more operation": I counted the routes in `api.py` myself, found six, and corrected both places. |
+| **What I rejected, and why** | (1) The SMS Service and the Web App as new findings: both are already rows 10 and 11 of my table, with decisions. (2) The missing scheduler in the C4 model: the half about the code is row 9, and Lab 4 gives the time events to the API container on purpose, so there is no difference in the models. |
 
 <!-- Copy the block above for Lab 2, Lab 3, Lab 4 and Lab 5. -->
