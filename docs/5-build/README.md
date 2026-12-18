@@ -18,7 +18,7 @@ Python 3.10 or newer; nothing to install.
 First, create venv and activate it:
 
 ```bash
-python python -m venv venv
+python -m venv venv
 ```
 ```bash
 venv\Scripts\Activate.ps1
