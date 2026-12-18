@@ -12,7 +12,7 @@ import reservations
 NOW = datetime(2030, 6, 1, 12, 0)
 EVENING = "2030-06-15T19:00"
 T1, T2, T3 = 1, 2, 3
-ANA, PETRO, IRYNA = 1, 2, 3
+MARIA, PETRO, IRYNA = 1, 2, 3
 HOST = 1
 
 
@@ -24,12 +24,12 @@ class ReserveTest(unittest.TestCase):
     def setUp(self):
         self.db = database.connect(":memory:", demo_data=True)
 
-    def reserve(self, guest=ANA, table=T2, starts_at=EVENING, party=2, **more):
+    def reserve(self, guest=MARIA, table=T2, starts_at=EVENING, party=2, **more):
         return reservations.reserve(self.db, guest, table, starts_at, party, now=NOW, **more)
 
     def test_main_success_scenario(self):
         r = self.reserve(note="a birthday")
-        self.assertEqual((r["status"], r["guestId"], r["tableId"], r["partySize"]), ("Requested", ANA, T2, 2))
+        self.assertEqual((r["status"], r["guestId"], r["tableId"], r["partySize"]), ("Requested", MARIA, T2, 2))
         self.assertEqual((r["startsAt"], r["endsAt"], r["hostId"]), (EVENING, "2030-06-15T21:00", None))
         self.assertEqual(r["note"], "a birthday")
         sms = self.db.execute("SELECT recipient, body, sent_at FROM sms_outbox").fetchall()
@@ -46,7 +46,7 @@ class ReserveTest(unittest.TestCase):
         self.assertEqual(count(self.db, "sms_outbox"), 1)
 
     def test_extension_4b_the_table_is_taken(self):
-        self.reserve(guest=ANA, table=T2)
+        self.reserve(guest=MARIA, table=T2)
         with self.assertRaises(reservations.NotAllowed) as refused:
             self.reserve(guest=PETRO, table=T2, starts_at="2030-06-15T20:30")
         self.assertIn("not free", str(refused.exception))
@@ -54,7 +54,7 @@ class ReserveTest(unittest.TestCase):
         self.assertEqual(count(self.db, "sms_outbox"), 1)
 
     def test_the_slot_is_two_hours_long(self):
-        self.reserve(guest=ANA, table=T2)
+        self.reserve(guest=MARIA, table=T2)
         self.reserve(guest=PETRO, table=T2, starts_at="2030-06-15T21:00")
         self.reserve(guest=IRYNA, table=T2, starts_at="2030-06-15T17:00")
         self.assertEqual(count(self.db, "reservations"), 3)
@@ -93,7 +93,7 @@ class ReserveTest(unittest.TestCase):
 class LifeCycleTest(unittest.TestCase):
     def setUp(self):
         self.db = database.connect(":memory:", demo_data=True)
-        self.r = reservations.reserve(self.db, ANA, T2, EVENING, 2, now=NOW)["id"]
+        self.r = reservations.reserve(self.db, MARIA, T2, EVENING, 2, now=NOW)["id"]
 
     def change(self, event, now=NOW, host_id=None):
         return reservations.change(self.db, self.r, event, host_id=host_id, now=now)
@@ -149,7 +149,7 @@ class StorageTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = os.path.join(folder, "restaurant.db")
             first = database.connect(path, demo_data=True)
-            made = reservations.reserve(first, ANA, T2, EVENING, 2, now=NOW)
+            made = reservations.reserve(first, MARIA, T2, EVENING, 2, now=NOW)
             first.close()
             second = database.connect(path, demo_data=True)
             self.assertEqual(reservations.get(second, made["id"]), made)
